@@ -1,0 +1,537 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Relevé de Notes - 2ITS</title>
+  <style>
+
+    @page { size: A4; margin: 0; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      width: 210mm;
+      min-height: 297mm;
+      background: #fff;
+    }
+
+    body {
+      width: 210mm;
+      min-height: 297mm;
+      background: #fff;
+      font-family: 'DM Sans', sans-serif;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0;
+      background: #fff;
+      padding: 12mm 14mm;
+      border: 1px solid #c8c3b8;
+      box-shadow: none;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media screen {
+      body { background: #e8e4de; padding: 30px 20px; }
+      .page { margin: 0 auto; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+    }
+
+    /* -- Top bar -- */
+    .top-bar {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      margin-bottom: 16px;
+      gap: 350px;
+    }
+
+    .ministry {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+      color: #1a1814;
+      max-width: 220px;
+      text-align: center;
+    }
+
+    .republic {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+      color: #1a1814;
+      text-align: center;
+    }
+
+    .republic .motto {
+      font-weight: 400;
+      font-style: italic;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    /* -- Logo row -- */
+    .logo-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin-bottom: 4px;
+      gap: 350px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #1a1814;
+    }
+
+    .logo-row img.logo {
+      height: 64px;
+      width: auto;
+    }
+
+    /* Coat of arms placeholder */
+    .coat {
+      width: 56px;
+      height: 56px;
+      border: 1.5px solid #999;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      color: #999;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    /* -- Title -- */
+    .doc-title {
+      text-align: center;
+      margin: 14px 0 4px;
+      font-family: 'EB Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      color: #1a1814;
+    }
+
+    .doc-subtitle {
+      text-align: center;
+      font-family: 'EB Garamond', serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #1a1814;
+      margin-bottom: 2px;
+    }
+
+    .doc-year {
+      text-align: center;
+      font-family: 'EB Garamond', serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1a1814;
+      margin-bottom: 14px;
+    }
+
+    /* -- Student info grid -- */
+    .info-grid {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.5px solid #1a1814;
+      margin-bottom: 16px;
+      font-size: 11.5px;
+    }
+
+    .info-grid td {
+      border: 1px solid #aaa;
+      padding: 5px 8px;
+    }
+
+    .info-grid .label {
+      font-weight: 700;
+      background: #f0ede8;
+      white-space: nowrap;
+    }
+
+    .info-grid .filiere-val {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: #1a1814;
+    }
+
+    /* -- Notes table -- */
+    .notes-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      margin-bottom: 20px;
+    }
+
+    .notes-table th {
+      background: #2c4a8c;
+      color: #fff;
+      font-family: 'EB Garamond', serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 8px;
+      text-align: center;
+      border: 1px solid #1a3070;
+    }
+
+    .notes-table th.ue-header {
+      text-align: left;
+    }
+
+    .notes-table td {
+      border: 1px solid #c0bbb4;
+      padding: 6px 8px;
+      vertical-align: middle;
+    }
+
+    .notes-table .semestre-label {
+      background: #2c4a8c;
+      color: #fff;
+      font-family: 'EB Garamond', serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      letter-spacing: 0.1em;
+      padding: 10px 5px;
+      white-space: nowrap;
+    }
+
+    .notes-table .ue-name {
+      font-weight: 500;
+      color: #1a1814;
+    }
+
+    .notes-table .credit-val,
+    .notes-table .moy-val {
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .notes-table .decision-cell {
+      text-align: center;
+    }
+
+    .notes-table .semestre-total td {
+      background: #dce3f0;
+      font-weight: 700;
+      font-family: 'EB Garamond', serif;
+      font-size: 13px;
+    }
+
+    .notes-table .semestre-total .moy-val {
+      color: #1a3070;
+    }
+
+    /* -- Bottom grid -- */
+    .bottom-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-top: 10px;
+    }
+
+    .results-table {
+      border-collapse: collapse;
+      font-size: 11.5px;
+      min-width: 260px;
+    }
+
+    .results-table td {
+      border: 1px solid #aaa;
+      padding: 5px 10px;
+    }
+
+    .results-table .label {
+      font-weight: 700;
+      background: #f0ede8;
+      white-space: nowrap;
+    }
+
+    .results-table .admis {
+      color: #006400;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.05em;
+    }
+
+    /* -- Signature block -- */
+    .signature-block {
+      text-align: center;
+      font-size: 11.5px;
+    }
+
+    .signature-block .date {
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+
+    .signature-block .sig-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+      font-size: 12px;
+    }
+
+    /* -- Footer -- */
+    .footer {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1.5px solid #1a1814;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: #444;
+    }
+
+    .footer strong { color: #1a1814; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <div class="ministry">
+      Ministère de l'Enseignement Supérieur<br>
+      et de la Recherche Scientifique
+    </div>
+    <div class="republic">
+      République de Côte d'Ivoire<br>
+      <span class="motto">Union - Discipline - Travail</span>
+    </div>
+  </div>
+
+  <!-- Logo row -->
+  <div class="logo-row">
+    <img class="logo" src="../logo/logo-2ITS.png" alt="2ITS Logo"/>
+    <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Coat_of_arms_of_C%C3%B4te_d%27Ivoire_%281997-2001_variant%29.svg/960px-Coat_of_arms_of_C%C3%B4te_d%27Ivoire_%281997-2001_variant%29.svg.png?_=20141014200030" alt="amoirie">
+  </div>
+
+  <!-- Title -->
+  <div class="doc-title">Relevé de Notes</div>
+  <div class="doc-subtitle">Niveau : Licence 2</div>
+  <div class="doc-year">Année Universitaire 2021-2022</div>
+
+  <!-- Student info -->
+  <table class="info-grid">
+    <tr>
+      <td class="label">Nom et prénoms :</td>
+      <td><strong>TANOH AKA JEAN-NOEL CARLOS</strong></td>
+      <td class="label">Matricule MESRS :</td>
+      <td><strong>TANA1812980001</strong></td>
+    </tr>
+    <tr>
+      <td class="label">Date de naissance :</td>
+      <td>18/12/1998 à DIVO</td>
+      <td class="label">Filière :</td>
+      <td class="filiere-val">Licence Sciences<br>Économiques et Gestion</td>
+    </tr>
+    <tr>
+      <td class="label">Sexe :</td>
+      <td>M</td>
+      <td colspan="2"></td>
+    </tr>
+  </table>
+
+  <!-- Notes table -->
+  <table class="notes-table">
+    <thead>
+      <tr>
+        <th colspan="2"></th>
+        <th class="ue-header">Unités d'Enseignements (UE)</th>
+        <th>Crédit</th>
+        <th>MOY.UE</th>
+        <th>DÉCISION</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- SEMESTRE 3 -->
+      <tr>
+        <td class="semestre-label" rowspan="8">SEMESTRE 3</td>
+        <td></td>
+        <td class="ue-name">Monnaie et Politique Macroéconomie 1</td>
+        <td class="credit-val">6</td>
+        <td class="moy-val">10,10</td>
+        <td class="decision-cell"></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td class="ue-name">Microéconomie 3</td>
+        <td class="credit-val">6</td>
+        <td class="moy-val">11,00</td>
+        <td class="decision-cell"></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td class="ue-name">Mathématiques 3</td>
+        <td class="credit-val">6</td>
+        <td class="moy-val">10,00</td>
+        <td class="decision-cell"></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td class="ue-name">Probabilités et Statistique 2</td>
+        <td class="credit-val">6</td>
+        <td class="moy-val">10,07</td>
+        <td class="decision-cell"></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td class="ue-name">Comptabilité et Entrepreneuriat</td>
+        <td class="credit-val">3</td>
+        <td class="moy-val">11,37</td>
+        <td class="decision-cell"></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td class="ue-name">Économie des Ressources Humaines et Compta Publique</td>
+        <td class="credit-val">2</td>
+        <td class="moy-val">11,60</td>
+        <td class="decision-cell"></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td class="ue-name">Anglais</td>
+        <td class="credit-val">1</td>
+        <td class="moy-val">12,00</td>
+        <td class="decision-cell"></td>
+      </tr>
+      <tr class="semestre-total">
+        <td colspan="2"></td>
+        <td><strong>Semestre 3</strong></td>
+        <td></td>
+        <td class="moy-val">10,57</td>
+        <td></td>
+      </tr>
+
+      <!-- SEMESTRE 4 -->
+      <tr>
+        <td class="semestre-label" rowspan="8">SEMESTRE 4</td>
+        <td></td>
+        <td class="ue-name">Monnaie et Politique Macroéconomie 2</td>
+        <td class="credit-val">6</td>
+        <td class="moy-val">11,80</td>
+        <td class="decision-cell"></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td class="ue-name">Microéconomie 4</td>
+        <td class="credit-val">6</td>
+        <td class="moy-val">12,00</td>
+        <td class="decision-cell"></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td class="ue-name">Mathématiques 4</td>
+        <td class="credit-val">6</td>
+        <td class="moy-val">12,80</td>
+        <td class="decision-cell"></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td class="ue-name">Test Statistiques</td>
+        <td class="credit-val">6</td>
+        <td class="moy-val">12,50</td>
+        <td class="decision-cell"></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td class="ue-name">Introduction à l'Analyse Financière</td>
+        <td class="credit-val">3</td>
+        <td class="moy-val">13,30</td>
+        <td class="decision-cell"></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td class="ue-name">Initiation à la Gestion des Ressources Humaines et au Management</td>
+        <td class="credit-val">2</td>
+        <td class="moy-val">13,00</td>
+        <td class="decision-cell"></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td class="ue-name">Droits Administratif</td>
+        <td class="credit-val">1</td>
+        <td class="moy-val">10,00</td>
+        <td class="decision-cell"></td>
+      </tr>
+      <tr class="semestre-total">
+        <td colspan="2"></td>
+        <td><strong>Semestre 4</strong></td>
+        <td></td>
+        <td class="moy-val">12,33</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Bottom section -->
+  <div class="bottom-section">
+    <table class="results-table">
+      <tr>
+        <td class="label">Moyenne annuelle :</td>
+        <td><strong>11,45</strong></td>
+      </tr>
+      <tr>
+        <td class="label">Total des crédits cumulés :</td>
+        <td><strong>60</strong></td>
+      </tr>
+      <tr>
+        <td class="label">Rang :</td>
+        <td><strong>14</strong></td>
+      </tr>
+      <tr>
+        <td class="label">Décision après délibération :</td>
+        <td class="admis">ADMIS(E)</td>
+      </tr>
+    </table>
+
+    <div class="signature-block">
+      <div class="date">Abidjan le 08 Septembre 2022</div>
+      <div class="sig-title">Directeur Académique</div>
+      
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div><strong>2its</strong><br>Cocody Riviera Palmeraie</div>
+    <div>
+      <strong>Contact :</strong><br>
+      07 09 47 87 16<br>
+      07 78 46 60 78
+    </div>
+    <div>
+      <strong>Email :</strong> univ.2its@gmail.com
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
+

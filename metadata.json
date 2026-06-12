@@ -1,0 +1,6 @@
+{
+  "name": "UIST APP",
+  "description": "Portail universitaire multi-roles de l'Universite UIST : Direction Generale, Direction Academique, Scolarite, Comptabilite, Enseignants, Etudiants, Parents et Super-Administration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

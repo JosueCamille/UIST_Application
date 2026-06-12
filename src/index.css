@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Segoe UI", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Consolas", "Courier New", ui-monospace, monospace;
+
+  /* Custom palette */
+  --color-univ-blue: #4f46e5; /* Sleek Indigo-600 */
+  --color-univ-red: #f43f5e; /* Rose-500 */
+  --color-univ-yellow: #fbbf24; /* Amber-400 */
+  --color-univ-dark: #0f172a; /* Slate-900 / Deep Slate */
+  --color-univ-light: #ffffff;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-width: 0;
+  }
+
+  img,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  body {
+    @apply bg-slate-50/70 text-univ-dark font-sans antialiased;
+  }
+
+  /* Form components sleek design styling override */
+  input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="tel"], select, textarea {
+    @apply bg-white border border-slate-200 text-slate-800 rounded-xl px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-univ-blue/20 focus:border-univ-blue transition-all duration-200 outline-hidden;
+  }
+
+  button,
+  a,
+  select,
+  summary,
+  label[for],
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  [role="button"],
+  [role="tab"],
+  .cursor-pointer {
+    @apply cursor-pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    @apply cursor-not-allowed;
+  }
+
+  /* Scrollbar override */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #cbd5e1;
+  }
+}
+
+@layer utilities {
+  .printable-releve {
+    width: 210mm;
+    min-height: 297mm;
+  }
+
+  @media print {
+    @page { margin: 0; size: A4; }
+    body { margin: 0; background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .printable-releve { margin: 0; box-shadow: none; border: none; width: 100%; height: 100%; min-height: 100vh; }
+  }
+}
